@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRO.Хинкали by NOVIKOV — Ташкент</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a1f35;
+      --navy-light: #252b45;
+      --gold: #c8922a;
+      --gold-light: #e0a83a;
+      --cream: #f5f0e8;
+      --text: #2a2a2a;
+      --gray: #888;
+      --light-gray: #f4f4f4;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+   
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-phone { text-align: right; }
+
+    .nav-phone .phone-num {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+      display: block;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-phone .hours {
+      color: rgba(255,255,255,0.6);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .nav-icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .nav-icon-btn:hover { background: rgba(255,255,255,0.1); }
+
+    .nav-icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      margin-top: 70px;
+      position: relative;
+      height: 480px;
+      background: linear-gradient(135deg, rgba(26,31,53,0.85) 0%, rgba(26,31,53,0.5) 100%),
+      url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Ornament border top */
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(90deg,
+        var(--gold) 0px, var(--gold) 12px,
+        var(--navy) 12px, var(--navy) 20px,
+        #e84040 20px, #e84040 32px,
+        var(--navy) 32px, var(--navy) 40px
+      );
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+    }
+
+    .hero-logo {
+      flex-shrink: 0;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-logo-icon {
+      width: 120px;
+      height: 120px;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 48px;
+    }
+
+    .hero-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .hero-logo-sub {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    .hero-info { color: var(--white); }
+
+    .hero-info p {
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-meta-item svg {
+      width: 18px; height: 18px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-meta-item a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    
+    .banner-section {
+      background: var(--light-gray);
+      padding: 48px 40px;
+    }
+
+    .banner-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .banner-track {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner-slide {
+      display: none;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .banner-slide.active { display: block; }
+
+    .banner-slide img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-slide-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .banner-left {
+      background: #c8411e;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 50px;
+      overflow: hidden;
+    }
+
+    .banner-ornament, .banner-ornament-right {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 24px;
+      background: repeating-linear-gradient(180deg,
+        #f5a623 0px, #f5a623 8px,
+        #1a3a6b 8px, #1a3a6b 16px,
+        #e84040 16px, #e84040 24px,
+        #1a3a6b 24px, #1a3a6b 32px
+      );
+    }
+
+    .banner-ornament { left: 0; }
+    .banner-ornament-right { right: 0; }
+
+    .banner-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--white);
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      margin-left: 32px;
+    }
+
+    .banner-logo-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      margin-left: 32px;
+    }
+
+    .banner-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: #f5e6c8;
+      line-height: 0.9;
+      margin-left: 32px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .banner-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+   
+    .banner-breakfast-left {
+      position: relative;
+      flex: 1;
+    }
+
+    .banner-breakfast-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-breakfast-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, transparent 60%);
+      padding: 50px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .banner-breakfast-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 90px;
+      color: var(--white);
+      line-height: 0.9;
+      margin-bottom: 12px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+    }
+
+    .banner-breakfast-time {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .banner-breakfast-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .banner-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(255,255,255,0.9);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--navy);
+      transition: all 0.2s;
+      z-index: 10;
+    }
+
+    .banner-nav:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .banner-nav-prev { left: -60px; }
+    .banner-nav-next { right: -60px; }
+
+    .banner-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .banner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .banner-dot.active { background: var(--gold); }
+
+
+    .about-section {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrap { position: relative; }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .about-image-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 60%;
+      height: 60%;
+      background: var(--navy);
+      border-radius: 8px;
+      z-index: -1;
+    }
+
+    .about-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: var(--text);
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    .about-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 28px;
+      border-radius: 2px;
+    }
+
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+  
+    .gallery-section {
+      padding: 80px 40px;
+      background: var(--light-gray);
+    }
+
+    .gallery-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      margin-bottom: 40px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .gallery-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.07); }
+
+    .gallery-item:nth-child(1) { grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-row: span 2; }
+
+    
+    .reservation-section {
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .reservation-form-wrap { padding: 0 80px 0 40px; }
+
+    .reservation-form-wrap h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      margin-bottom: 36px;
+      line-height: 1;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row-half {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-field { position: relative; }
+
+    .form-field select,
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .form-field select:focus,
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-field .field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      fill: var(--gray);
+      pointer-events: none;
+    }
+
+    .form-field.has-icon select,
+    .form-field.has-icon input {
+      padding-left: 40px;
+    }
+
+    .form-field textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .form-field .select-arrow {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--gray);
+    }
+
+    .phone-row { display: flex; gap: 0; }
+
+    .phone-flag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 12px;
+      border: 1.5px solid #e0e0e0;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      background: var(--white);
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .phone-flag .flag-emoji { font-size: 18px; }
+
+    .phone-input {
+      flex: 1;
+      padding: 14px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .phone-input:focus { border-color: var(--gold); }
+
+    .btn-reserve {
+      width: 100%;
+      padding: 18px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-reserve:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .form-consent {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .form-consent a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .reservation-photo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reservation-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 520px;
+    }
+
+   
+    .restaurants-section {
+      padding: 80px 40px;
+      background: var(--white);
+    }
+
+    .restaurants-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .restaurants-intro h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .restaurants-intro p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .rest-nav-btns { display: flex; gap: 12px; }
+
+    .rest-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      background: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .rest-nav-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .restaurants-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .rest-card { text-align: left; }
+
+    .rest-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .rest-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .rest-card-addr {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .rest-card-addr svg {
+      width: 14px; height: 14px;
+      fill: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .rest-card p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn-book {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-book:hover { background: var(--gold-light); }
+
+    
+    .map-section {
+      height: 320px;
+      background: #e8e8e8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-section iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 56px 40px 32px;
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .footer-logo-sub {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: rgba(255,255,255,0.9);
+      text-transform: uppercase;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-contact-item svg {
+      width: 18px; height: 18px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-contact-item a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer-bottom-links { display: flex; gap: 24px; }
+
+    .footer-bottom-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+   
+    .chat-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      z-index: 999;
+      border: none;
+      transition: transform 0.2s;
+    }
+
+    .chat-btn:hover { transform: scale(1.1); }
+    .chat-btn svg { width: 24px; height: 24px; fill: var(--white); }
+
+  
+    .ornament-divider {
+      height: 8px;
+      background: repeating-linear-gradient(90deg,
+        var(--gold) 0px, var(--gold) 16px,
+        var(--navy) 16px, var(--navy) 28px,
+        #e84040 28px, #e84040 44px,
+        var(--navy) 44px, var(--navy) 56px
+      );
+    }
+
+    
+    @media (max-width: 900px) {
+      .navbar { padding: 0 20px; }
+      .nav-links { gap: 18px; }
+      .hero-content { flex-direction: column; gap: 24px; padding: 0 20px; }
+      .about-section { grid-template-columns: 1fr; gap: 40px; padding: 48px 20px; }
+      .banner-slide-inner { grid-template-columns: 1fr; height: auto; }
+      .banner-right { height: 240px; }
+      .banner-title { font-size: 52px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-row: auto; }
+      .reservation-section { grid-template-columns: 1fr; }
+      .reservation-photo { display: none; }
+      .restaurants-inner { grid-template-columns: 1fr; gap: 32px; }
+      .restaurants-cards { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+
+<nav class="navbar">
+  <ul class="nav-links">
+    <li><a href="#hero">Главная</a></li>
+    <li><a href="#about" class="active">О ресторане</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#delivery">Доставка</a></li>
+    <li><a href="#reservation">Резерв</a></li>
+    <li><a href="#guests">Карта гостя</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-phone">
+      <a href="tel:+998500510101" class="phone-num">+998 (50) 051-01-01</a>
+      <span class="hours">Доставка 09:00-23:30<br>Ресторан 09:00-00:00</span>
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" title="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      </button>
+      <button class="nav-icon-btn" title="Профиль">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-logo">
+      <div class="hero-logo-icon">🧔</div>
+      <div class="hero-logo-text">PRO.ХИНКАЛИ</div>
+      <div class="hero-logo-sub">by NOVIKOV</div>
+    </div>
+    <div class="hero-info">
+      <p>Ресторан Pro.Хинкали, который является трендовым заведением в Москве, теперь доступен в солнечном Ташкенте в инновационном гастрономическом кластере.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          г. Ташкент, ул. Абдуллы Кадыри, 1
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          <a href="tel:+998500510101">+998 (50) 051-01-01</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="ornament-divider"></div>
+
+
+<section class="banner-section" id="menu">
+  <div class="banner-container">
+    <div class="banner-track">
+      
+      <div class="banner-slide active">
+        <div class="banner-slide-inner">
+          <div class="banner-left">
+            <div class="banner-ornament"></div>
+            <div class="banner-ornament-right"></div>
+            <div class="banner-logo-text">PRO.ХИНКАЛИ</div>
+            <div class="banner-logo-sub">by NOVIKOV</div>
+            <div class="banner-title">ЛЕТНЕЕ<br>МЕНЮ</div>
+          </div>
+          <div class="banner-right">
+            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&q=80" alt="Летнее меню">
+          </div>
+        </div>
+      </div>
+     
+      <div class="banner-slide">
+        <div class="banner-slide-inner" style="grid-template-columns: 1fr;">
+          <div class="banner-breakfast-left" style="position: relative; height: 400px;">
+            <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1200&q=80" alt="Завтраки" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+            <div class="banner-breakfast-overlay">
+              <div class="banner-breakfast-title">ЗАВТРАКИ</div>
+              <div class="banner-breakfast-time">09:00 – 12:00</div>
+              <div class="banner-breakfast-note">*к каждому завтраку кофе в подарок<br>(американо, капучино, эспрессо)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="banner-nav banner-nav-prev" onclick="changeBanner(-1)">&#8249;</button>
+    <button class="banner-nav banner-nav-next" onclick="changeBanner(1)">&#8250;</button>
+    <div class="banner-dots">
+      <div class="banner-dot active" onclick="goBanner(0)"></div>
+      <div class="banner-dot" onclick="goBanner(1)"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="about-section" id="about">
+  <div class="about-image-wrap">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Интерьер ресторана">
+    <div class="about-image-accent"></div>
+  </div>
+  <div class="about-text">
+    <h2>О «PRO.Хинкали»</h2>
+    <div class="about-divider"></div>
+    <p>«PRO.Хинкали» — это популярная сеть ресторанов, представляющая современную кавказскую кухню и являющаяся частью холдинга Novikov Group. Этот проект стал настоящим открытием для многих любителей кавказских блюд.</p>
+    <p>Недавно в Ташкенте открылся новый ресторан «PRO.Хинкали». Интерьер заведения выполнен в ярком, аутентичном стиле с использованием традиционных кавказских мотивов. Преобладающие красно-бежевые оттенки и натуральное дерево создают уютную atmosphere.</p>
+    <p>Зеленые растения в больших расписных горшках и плетеные светильники, свисающие с потолка и напоминающие кавказские папахи, добавляют особый шарм. Стулья декорированы национальными орнаментами, а мягкие кресла обиты «каракулем» белого цвета.</p>
+  </div>
+</section>
+
+
+<section class="gallery-section" id="gallery">
+  <h2>Галерея</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Ресторан 1">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&q=80" alt="Ресторан 2">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Ресторан 3">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Ресторан 4">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=80" alt="Ресторан 5">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Ресторан 6">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600&q=80" alt="Ресторан 7">
+    </div>
+  </div>
+</section>
+
+
+<div class="ornament-divider"></div>
+
+
+<section class="reservation-section" id="reservation">
+  <div class="reservation-form-wrap">
+    <h2>Забронируйте столик</h2>
+
+    <div class="form-row">
+      <div class="form-field has-icon">
+        <svg class="field-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <select>
+          <option>1 гость</option>
+          <option>2 гостя</option>
+          <option>3 гостя</option>
+          <option>4 гостя</option>
+          <option>5+ гостей</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+      <div class="form-field">
+        <input type="date" placeholder="Выберите дату">
+      </div>
+      <div class="form-field">
+        <input type="time" value="12:00">
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-field has-icon">
+        <svg class="field-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+        <select>
+          <option>PRO.Хинкали — ул. Абдуллы Кадыри, 1</option>
+          <option>Сорренто — ул. Мирабад, 64а</option>
+          <option>Сыроварня — ул. Шахрисабз, 31Б</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="form-row-half">
+      <div class="form-field">
+        <input type="text" placeholder="Ваше имя">
+      </div>
+      <div class="form-field">
+        <div class="phone-row">
+          <div class="phone-flag">
+            <span class="flag-emoji">🇺🇿</span> ▾
+          </div>
+          <input class="phone-input" type="tel" placeholder="+998 90 000-00-00">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-field">
+        <textarea placeholder="Комментарий"></textarea>
+      </div>
+    </div>
+
+    <button class="btn-reserve">Забронировать столик</button>
+    <p class="form-consent">Нажимая на кнопку вы даете согласие на <a href="#">обработку персональных данных</a></p>
+  </div>
+  <div class="reservation-photo">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Ресторан">
+  </div>
+</section>
+
+
+<section class="restaurants-section" id="guests">
+  <div class="restaurants-inner">
+    <div class="restaurants-intro">
+      <h2>Ждем вас в гости!</h2>
+      <p>Посетите наши рестораны и окунитесь в умиротворяющую атмосферу уюта</p>
+      <div class="rest-nav-btns">
+        <button class="rest-nav-btn">&#8249;</button>
+        <button class="rest-nav-btn">&#8250;</button>
+      </div>
+    </div>
+    <div class="restaurants-cards">
+      <div class="rest-card">
+        <img class="rest-card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Сорренто">
+        <h3>Сорренто</h3>
+        <div class="rest-card-addr">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          г. Ташкент, Мирабадский р-н, ул. Мирабад, 64а
+        </div>
+        <p>Delizioso! Gustoso! Favoloso! Настоящая Италия — сочная, яркая, эмоциональная и потрясающе вкусная.</p>
+        <a class="btn-book" href="#reservation">Забронировать</a>
+      </div>
+      <div class="rest-card">
+        <img class="rest-card-img" src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Сыроварня">
+        <h3>Сыроварня</h3>
+        <div class="rest-card-addr">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          г. Ташкент, Мирзо Улугбекский район, ул. Шахрисабз, 31Б
+        </div>
+        <p>Ресторан итальянской кухни. 20 видов авторских сыров и десятки изумительных блюд.</p>
+        <a class="btn-book" href="#reservation">Забронировать</a>
+      </div>
+      <div class="rest-card">
+        <img class="rest-card-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="PRO.Хинкали">
+        <h3>PRO.Хинкали</h3>
+        <div class="rest-card-addr">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          г. Ташкент, ул. Абдуллы Кадыри, 1
+        </div>
+        <p>Ресторан Pro.Хинкали, который является трендовым заведением в Москве, теперь доступен в солнечном Ташкенте.</p>
+        <a class="btn-book" href="#reservation">Забронировать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="map-section" id="contacts">
+
+  <iframe src="https://yandex.ru/map-widget/v1/?ll=69.279612%2C41.325143&mode=search&oid=164627917415&z=16" allowfullscreen="true"></iframe>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <div class="footer-logo-text">PRO.ХИНКАЛИ</div>
+      <div class="footer-logo-sub">by NOVIKOV</div>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#hero">Главная</a></li>
+        <li><a href="#about">О ресторане</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#reservation">Резерв столика</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Рестораны</h4>
+      <ul>
+        <li><a href="#guests">PRO.Хинкали</a></li>
+        <li><a href="#guests">Сорренто</a></li>
+        <li><a href="#guests">Сыроварня</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        <a href="tel:+998500510101">+998 (50) 051-01-01</a>
+      </div>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.6); margin-left: 28px;">г. Ташкент, ул. Абдуллы Кадыри, 1</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 PRO.Хинкали by Novikov Ташкент. Все права защищены.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Пользовательское соглашение</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CHAT BUTTON -->
+<button class="chat-btn" title="Написать нам">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+</button>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.banner-slide');
+  const dots = document.querySelectorAll('.banner-dot');
+
+  function showSlide(index) {
+    if (index >= slides.length) currentSlide = 0;
+    else if (index < 0) currentSlide = slides.length - 1;
+    else currentSlide = index;
+
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  function changeBanner(direction) {
+    showSlide(currentSlide + direction);
+  }
+
+  function goBanner(index) {
+    showSlide(index);
+  }
+</script>
+
+</body>
+</html>
